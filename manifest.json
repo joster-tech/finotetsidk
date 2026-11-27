@@ -1,0 +1,8 @@
+{
+  "name": "የመዝሙር ግጥሞች",
+  "short_name": "ግጥሞች",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fafaf7",
+  "theme_color": "#2c3e50"
+}

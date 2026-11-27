@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>የአእላፋት መዝሙር ስብስብ</title>
+  <link rel="manifest" href="manifest.json">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Version bumped to force cache clear -->
+  <link rel="stylesheet" href="style.css?v=200">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h1>የአእላፋት መዝሙር ስብስብ</h1>
+        <p class="subtitle">በፍኖተ ጽድቅ ሰንበት ትምህርት ቤት</p>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" aria-label="ጨለማ/ብርሃን" title="ጨለማ/ብርሃን ቀይር">🌑</button>
+        <img src="images/logo.png" alt="የድረገጹ አርማ" class="header-logo brand-logo">
+      </div>
+    </div>
+  </header>
+
+  <div id="app-layout" class="layout-grid">
+    <aside class="sidebar" id="sidebar" aria-label="የመዝሙር ዝርዝር">
+      <div class="sidebar-top">
+        <div class="sidebar-heading">የመዝሙር ዝርዝር</div>
+      </div>
+      <label class="search-wrap" for="poem-search">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" id="poem-search" placeholder="መዝሙር ፈልግ..." autocomplete="off">
+      </label>
+      <ul id="poem-list"></ul>
+      <p id="no-results" class="no-results" hidden>የተፈለገው መዝሙር አልተገኘም።</p>
+    </aside>
+
+    <main class="content-area" id="main-content">
+      <section id="empty-state" class="welcome-card">
+        <div class="watermark-logo" aria-hidden="true"></div>
+        <div class="cross-icon" aria-hidden="true">✝</div>
+        <h2>እንኳን ደህና መጡ</h2>
+        <p>የአእላፋት መዝሙር ስብስብ</p>
+        <span class="welcome-hint">ከግራ በኩል ያለውን ዝርዝር በመጠቀም መዝሙር ይምረጡ።</span>
+      </section>
+
+      <section id="detail-view" hidden>
+        <div class="detail-topbar">
+          <button id="back-btn" class="back-btn" type="button">← ወደ ዝርዝር</button>
+          <div class="reading-tools" aria-label="የጽሑፍ መጠን">
+            <button id="font-down" type="button" title="ጽሑፍ ቀንስ" aria-label="ጽሑፍ ቀንስ">A−</button>
+            <button id="font-up" type="button" title="ጽሑፍ ጨምር" aria-label="ጽሑፍ ጨምር">A+</button>
+            <button id="font-reset" type="button" title="መደበኛ መጠን" aria-label="መደበኛ መጠን">A</button>
+            <button id="slide-btn" type="button" title="የፕሮጀክተር ሁነታ" style="color: var(--gold); font-weight: bold;">▶ አቅርብ</button>
+          </div>
+        </div>
+        <article class="poem-card">
+          <h2 id="poem-title"></h2>
+          <p id="poem-author"></p>
+          <div class="divider" aria-hidden="true"></div>
+          <div id="poem-body" aria-live="polite"></div>
+          <div class="poem-navigation">
+            <button id="prev-btn" class="nav-btn" type="button">← ያለፈው (Previous)</button>
+            <span id="poem-count" class="poem-count"></span>
+            <button id="next-btn" class="nav-btn" type="button">ቀጣይ (Next) →</button>
+          </div>
+        </article>
+      </section>
+      <div id="load-error" class="load-error" role="alert" hidden>
+        መዝሙሮችን መጫን አልተቻለም። እባክዎን ገጹን እንደገና ይክፈቱ።
+      </div>
+    </main>
+
+    <aside class="right-panel">
+      <section class="info-card">
+        <div class="info-icon">♫</div>
+        <h3>ተጨማሪ መረጃ</h3>
+        <p class="audio-title">የመዝሙር ኦዲዮ</p>
+        <span class="coming-soon">በቅርቡ ይጨመራል · Audio coming soon</span>
+      </section>
+      <section class="info-card offline-card">
+        <div class="info-icon">⌁</div>
+        <h3>ከኢንተርኔት ውጭ</h3>
+        <p>ይህ ድረገጽ ከተጫነ በኋላ ያለ ኢንተርኔት ለመስራት ተዘጋጅቷል።</p>
+      </section>
+    </aside>
+  </div>
+
+  <!-- PROJECTOR MODE -->
+  <div id="projector-mode" class="projector-container" hidden>
+    <div class="projector-header">
+      <div class="projector-title">
+        <h2 id="proj-title">Title</h2>
+        <p id="proj-author">Author</p>
+        <span id="proj-page" style="color: #fbbf24; font-size: 1.2rem; display: none; margin-top: 0.5rem;">Part 1 / 1</span>
+      </div>
+      <div class="projector-controls">
+        <button id="auto-play-btn" class="proj-btn" type="button">▶ Auto</button>
+        <button id="proj-prev" class="proj-btn" type="button">←</button>
+        <button id="proj-next" class="proj-btn" type="button">→</button>
+        <button id="proj-close" class="proj-btn close-btn" type="button">✕ ዝጋ</button>
+      </div>
+    </div>
+    <div class="projector-body">
+      <div id="proj-body" class="projector-text"></div>
+    </div>
+  </div>
+
+  <!-- Version bumped to force cache clear -->
+  <script src="app.js?v=200"></script>
+</body>
+</html>
