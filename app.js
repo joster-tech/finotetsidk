@@ -57,8 +57,34 @@ function showPoem(id) {
   
   $('poem-title').textContent = poem.title ?? '';
   $('poem-author').textContent = poem.author ?? '';
-  $('poem-body').textContent = poem.body ?? '';
+    // Replace **አዝ** with just አዝ for the normal view
+  $('poem-body').textContent = (poem.body ?? '').replace(/\*\*አዝ\*\*/g, 'አዝ');
+
+  // --- AUDIO LOGIC ---
+  const audioPlayer = $('poem-audio');
+  const audioContainer = $('audio-container');
+  const audioPath = `audio/${poem.id}.mp3`;
   
+  audioPlayer.src = audioPath;
+  audioContainer.hidden = false; 
+  
+  // Stop audio from playing if you switch poems
+  audioPlayer.pause();
+  audioPlayer.currentTime = 0;
+
+  // Check if the audio file actually exists. If not, hide the player!
+  fetch(audioPath, { method: 'HEAD' })
+    .then(response => {
+      if (response.ok) {
+        audioContainer.hidden = false; // File exists, show player
+      } else {
+        audioContainer.hidden = true;  // File not found, hide player
+      }
+    })
+    .catch(() => {
+      audioContainer.hidden = true;    // Offline or error, hide player
+    });
+  // -----------------------
   const card = document.querySelector('.poem-card');
   if (poem.bg) {
     const bg = String(poem.bg).replace(/[\\']/g, '\\$&');
@@ -148,50 +174,56 @@ function closeProjector() {
 function getStanzas(poem) {
   const fullText = poem.body || '';
   
-  // Check if the poem contains the chorus marker "አዝ"
-  const hasChorus = fullText.includes('አዝ');
+  // 1. Split the poem into blocks based on "አዝ" OR "****"
+  // The regex captures both markers so we know where the chorus starts.
+  const blocks = fullText.split(/(\*\*አዝ\*\*|አዝ|\*\*\*\*)/);
   
-  if (hasChorus) {
-    // 1. Split the poem by the "አዝ" marker. 
-    // The regex captures the "አዝ" (and any asterisks around it) so we can keep it.
-    const parts = fullText.split(/(\*\*አዝ\*\*|አዝ)/);
+  let chunks = [];
+  let currentVerse = "";
+
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i];
     
-    const chunks = [];
-    let currentChunk = "";
-    
-    for (let i = 0; i < parts.length; i++) {
-      const part = parts[i];
+    // If we hit a chorus marker (either አዝ or ****)
+    if (block === 'አዝ' || block === '**አዝ**' || block === '****') {
       
-      // If the part is the chorus marker
-      if (part === 'አዝ' || part === '**አዝ**') {
-        // We push the current verse (if it has text) to the list
-        if (currentChunk.trim()) {
-          chunks.push(currentChunk.trim());
+      // 1. Push the verse we just collected (split into 4-line chunks)
+      if (currentVerse.trim()) {
+        const verseLines = currentVerse.trim().split('\n').filter(l => l.trim() !== '');
+        for (let j = 0; j < verseLines.length; j += 4) {
+          chunks.push(verseLines.slice(j, j + 4).join('\n'));
         }
-        // We make the "አዝ" its own slide
-        chunks.push("**አዝ**");
-        currentChunk = "";
-      } else {
-        // Otherwise, it's a verse, so we add it to the current chunk
-        currentChunk += part;
+        currentVerse = ""; // Reset for the next verse
       }
+      
+      // 2. Now handle the Chorus (the text AFTER the marker)
+      let chorusText = blocks[i + 1] ? blocks[i + 1] : "";
+      i++; // Skip the next block since we handle it here
+      
+      const chorusLines = chorusText.trim().split('\n').filter(l => l.trim() !== '');
+      
+      if (chorusLines.length > 0) {
+        // We split the chorus into chunks of 4 lines so it fits the screen perfectly
+        for (let k = 0; k < chorusLines.length; k += 4) {
+          chunks.push(chorusLines.slice(k, k + 4).join('\n'));
+        }
+      }
+    } else {
+      // This is just verse text. Accumulate it.
+      currentVerse += block;
     }
-    
-    // Push any remaining text at the end
-    if (currentChunk.trim()) {
-      chunks.push(currentChunk.trim());
-    }
-    
-    return chunks;
-  } else {
-    // Fallback: If there is no "አዝ", split by chunks of 4 lines
-    const lines = fullText.split('\n');
-    const chunks = [];
-    for (let i = 0; i < lines.length; i += 4) {
-      chunks.push(lines.slice(i, i + 4).join('\n'));
-    }
-    return chunks;
   }
+
+  // 3. Push any remaining verse text (if the poem ends without a chorus)
+  if (currentVerse.trim()) {
+    const verseLines = currentVerse.trim().split('\n').filter(l => l.trim() !== '');
+    for (let j = 0; j < verseLines.length; j += 4) {
+      chunks.push(verseLines.slice(j, j + 4).join('\n'));
+    }
+  }
+
+  // Clean up any empty chunks
+  return chunks.filter(c => c.trim() !== '');
 }
 
 function updateProjectorSlide() {

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>የእለቱ መዝሙር ስብስብ</title>
+  <link rel="manifest" href="manifest.json">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="header-text">
+        <h1>የአእላፋት መዝሙር ስብስብ</h1>
+        <p class="subtitle">በፍኖተ ጽድቅ ሰንበት ትምህርት ቤት</p>
+      </div>
+      <!-- Logo in Header -->
+      <img src="images/logo.png" alt="Logo" class="header-logo circle-logo">
+    </div>
+  </header>
+
+  <div id="app-layout" class="layout-grid">
+    
+    <aside class="sidebar">
+      <div class="sidebar-logo-container">
+        <!-- Logo in Sidebar -->
+        <img src="images/logo.png" alt="Logo" class="sidebar-logo circle-logo">
+      </div>
+      <ul id="poem-list"></ul>
+    </aside>
+
+    <main class="content-area">
+      
+      <section id="empty-state">
+        <div class="watermark-logo"></div>
+        <div class="cross-icon">✝</div>
+        <h2>እንኳን ደህና መጡ</h2>
+        <p>የአእላፋት መዝሙር ስብስብ</p>
+        <span style="font-size: 0.9rem; margin-top: 1rem; display: block; position: relative; z-index: 2;">
+          (እባክዎን ከግራ በኩል ያለውን ዝርዝር ይምረጡ)
+        </span>
+      </section>
+
+      <section id="detail-view" hidden>
+        <button id="back-btn">← ተመለስ (Back)</button>
+        
+        <article class="poem-card">
+          <!-- NEW: Logo on top of the poem card -->
+          <div class="card-logo-container">
+            <img src="images/logo.png" alt="Logo" class="card-logo circle-logo">
+          </div>
+
+          <h2 id="poem-title"></h2>
+          <p id="poem-author"></p>
+          <div class="divider"></div>
+          <div id="poem-body"></div>
+          
+          <div class="poem-navigation">
+            <button id="prev-btn" class="nav-btn">← ያለፈው (Previous)</button>
+            <button id="next-btn" class="nav-btn">ቀጣይ (Next) →</button>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <aside class="right-panel">
+      <h3>ተጨማሪ መረጃ</h3>
+      <p>ኦዲዮ በቅርቡ ይጨመራል (Audio coming soon)</p>
+      <div class="divider" style="margin: 1rem 0;"></div>
+      <p style="font-size: 0.9rem; color: #666;">ይህ መተግበሪያ ያለ ኢንተርኔት እንዲሰራ ተዘጋጅቷል።</p>
+    </aside>
+
+  </div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>

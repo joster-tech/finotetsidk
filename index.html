@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
   
   <!-- Version bumped to force cache clear -->
-  <link rel="stylesheet" href="style.css?v=202">
+  <link rel="stylesheet" href="style.css?v=207">
 </head>
 <body>
   <header class="site-header">
@@ -63,6 +63,12 @@
         <article class="poem-card">
           <h2 id="poem-title"></h2>
           <p id="poem-author"></p>
+          <!-- NEW AUDIO PLAYER HERE -->
+          <div id="audio-container" class="audio-container" hidden>
+            <audio id="poem-audio" controls></audio>
+          </div>
+          <div class="divider" aria-hidden="true"></div>
+          <div id="poem-body" aria-live="polite"></div>
           <div class="divider" aria-hidden="true"></div>
           <div id="poem-body" aria-live="polite"></div>
           <div class="poem-navigation">
@@ -81,8 +87,8 @@
       <section class="info-card">
         <div class="info-icon">♫</div>
         <h3>ተጨማሪ መረጃ</h3>
-        <p class="audio-title">የመዝሙር ኦዲዮ</p>
-        <span class="coming-soon">በቅርቡ ይጨመራል · Audio coming soon</span>
+        <p class="audio-title">ከዝማሬው ጋር ለተያያዙ ጥያቄዎች</p>
+        <span class="coming-soon">መዝሙር ክፍሉን ያነጋግሩ።</span>
       </section>
       <section class="info-card offline-card">
         <div class="info-icon">⌁</div>
@@ -113,6 +119,6 @@
   </div>
 
   <!-- Version bumped to force cache clear -->
-  <script src="app.js?v=202"></script>
+  <script src="app.js?v=208"></script>
 </body>
 </html>

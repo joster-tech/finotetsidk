@@ -1,0 +1,245 @@
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --gold: #d4af37;
+  --bg-color: #f8f5f0;
+  --text-dark: #2d3748;
+  --card-bg: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans Ethiopic', 'Playfair Display', serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  line-height: 1.6;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* --- 1. Bigger Header --- */
+header {
+  background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%);
+  color: white;
+  padding: 1.5rem 2rem; /* Increased padding for a bigger header */
+  border-bottom: 5px solid var(--gold);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header-text h1 {
+  font-size: 2.2rem; /* Bigger font */
+  margin-bottom: 0.2rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+/* --- 2. Logo Shape Fix (Rounded Rectangle) --- */
+.circle-logo {
+  border-radius: 12px; /* Rounded rectangle instead of circle so text isn't cut */
+  object-fit: contain; /* Ensures the whole logo fits inside */
+  border: 3px solid var(--gold); 
+  background-color: white; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  padding: 2px;
+}
+
+.header-logo {
+  height: 90px; /* Bigger header logo */
+  width: auto;
+}
+
+.sidebar-logo {
+  height: 60px;
+  width: auto;
+}
+
+/* --- Main Layout --- */
+.layout-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr 250px;
+  flex: 1;
+  overflow: hidden; 
+}
+
+.sidebar {
+  background: var(--card-bg);
+  border-right: 1px solid #e2e8f0;
+  overflow-y: auto;
+}
+
+.sidebar-logo-container {
+  padding: 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+#poem-list { list-style: none; }
+#poem-list li { border-bottom: 1px solid #f1f5f9; }
+#poem-list a {
+  display: block;
+  padding: 1.2rem 1.5rem;
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+#poem-list a:hover { background: #f8fafc; padding-left: 1.8rem; }
+
+.content-area {
+  overflow-y: auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+#empty-state {
+  margin: auto;
+  text-align: center;
+  color: var(--primary);
+  position: relative;
+  padding: 3rem;
+}
+
+#empty-state .cross-icon { font-size: 4rem; color: var(--gold); margin-bottom: 1rem; position: relative; z-index: 2; }
+#empty-state h2 { font-size: 2rem; margin-bottom: 0.5rem; position: relative; z-index: 2; }
+#empty-state p { font-size: 1.2rem; color: #666; font-style: italic; position: relative; z-index: 2; }
+
+.watermark-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 400px;
+  background-image: url('images/logo.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.08;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.right-panel {
+  background: #f8fafc;
+  border-left: 1px solid #e2e8f0;
+  padding: 2rem 1.5rem;
+  overflow-y: auto;
+}
+.right-panel h3 { color: var(--primary); font-size: 1.1rem; margin-bottom: 1rem;}
+
+#back-btn {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  width: fit-content;
+}
+
+/* --- 3. Poem Card & Left-Aligned Logo --- */
+.poem-card {
+  background: var(--card-bg);
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  border-top: 8px solid var(--gold);
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* --- Poem Card & Left-Aligned Logo --- */
+.card-logo-container {
+  text-align: left; 
+  /* Pull it up to overlap the gold border */
+  margin-top: -57px; 
+  /* Pull it to the very left edge (ignoring the card's padding) */
+  margin-left: -50px; 
+  margin-bottom: 1rem;
+}
+
+.card-logo {
+  width: 100px; /* Much bigger */
+  height: 100px;
+  background-color: white; /* Ensures the background is solid behind the logo */
+}
+#poem-title { color: var(--primary); font-size: 2rem; text-align: center; margin-bottom: 0.5rem;}
+#poem-author { text-align: center; color: #718096; font-style: italic; margin-bottom: 1.5rem; }
+.divider { height: 2px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 1.5rem 0; }
+#poem-body { 
+  white-space: pre-wrap; 
+  font-size: 1.3rem; 
+  line-height: 2; 
+  text-align: center;
+  font-weight: 400;
+  color: #111827;
+}
+
+.poem-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.nav-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+.nav-btn:hover { background: var(--gold); color: var(--primary); transform: translateY(-2px); }
+.nav-btn:disabled { background: #cbd5e1; color: #94a3b8; cursor: not-allowed; transform: none; }
+
+@media (max-width: 900px) {
+  .right-panel { display: none; }
+  .layout-grid { grid-template-columns: 280px 1fr; }
+}
+
+@media (max-width: 600px) {
+  .layout-grid { grid-template-columns: 1fr; }
+  body.reading-mode .sidebar { display: none; }
+  #empty-state { display: none; }
+  .content-area { padding: 1rem; }
+  .poem-card { padding: 2rem 1.5rem; border-radius: 0; box-shadow: none; border-top: none;}
+  #detail-view { background: var(--card-bg); border-radius: 12px; padding: 1rem;}
+  .nav-btn { padding: 1rem; font-size: 0.9rem; flex: 1; }
+  .poem-navigation { gap: 1rem; }
+  .header-text h1 { font-size: 1.5rem; }
+  .header-logo { height: 60px; }
+}
