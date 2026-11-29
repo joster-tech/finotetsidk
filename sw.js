@@ -1,4 +1,4 @@
-const CACHE_NAME = 'poems-app-v223'; // Bumped version to force an update
+const CACHE_NAME = 'poems-app-v224'; // Bumped version to force an update
 
 // List ALL files that need to work offline
 const ASSETS_TO_CACHE = [
