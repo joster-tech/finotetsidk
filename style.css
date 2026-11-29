@@ -273,3 +273,10 @@ body.dark-mode .audio-container {
   background: rgba(15, 23, 42, 0.6);
   border-color: #334155;
 }
+/* Move audio player to projector header */
+body.reading-mode #audio-container {
+  display: none; /* Hide the normal one in projector mode */
+}
+.projector-audio {
+  margin-top: 10px;
+}

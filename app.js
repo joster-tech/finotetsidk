@@ -9,7 +9,8 @@ async function loadPoems() {
     if (!response.ok) throw new Error(`Poems request failed (${response.status})`);
     const data = await response.json();
     if (!Array.isArray(data.poems)) throw new Error('Expected poems array in poems.json');
-    poems = data.poems;
+        // Only keep poems that are NOT marked as hidden
+    poems = data.poems.filter(p => p.status !== "hidden");
     renderList();
     $('load-error').hidden = true;
     const id = decodeURIComponent(location.hash.slice(1));
@@ -347,5 +348,90 @@ themeToggle.addEventListener('click', () => {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(err => console.warn('Service worker not registered:', err)));
 }
+// --- Audio Sync Mode Logic ---
+let isSyncing = false;
+const audioElement = document.getElementById('poem-audio');
 
+// ⚠️ SETUP YOUR TIMINGS HERE ⚠️
+// This is where you tell the app when to change slides for each poem.
+// The array [0, 15, 30, 45] means: 
+// Slide 1 starts at 0s, Slide 2 at 15s, Slide 3 at 30s, etc.
+const audioTimelines = {
+  "poem-1": [0, 10, 25, 40, 55], 
+  "poem-2": [0, 15, 35],         
+  "poem-3": [0, 20, 45, 60]
+  // Add as many poems as you want here!
+};
+
+$('sync-btn').addEventListener('click', () => {
+  if (isSyncing) {
+    // Turn off sync
+    isSyncing = false;
+    $('sync-btn').style.color = '#60a5fa';
+    $('sync-btn').textContent = '⏱ Sync';
+    audioElement.ontimeupdate = null;
+  } else {
+    // Turn on sync
+    const poemId = poems[currentIndex].id;
+    
+    if (!audioTimelines[poemId]) {
+      alert("የዚህ መዝሙር ሰዓት አልተዘጋጀም (No timeline set for this poem yet)");
+      return;
+    }
+
+    isSyncing = true;
+    $('sync-btn').style.color = '#4ade80'; // Green color when active
+    $('sync-btn').textContent = '⏱ Syncing';
+    
+    // Ensure audio is playing
+    audioElement.play();
+
+    // Listen to the audio time and change slides
+    audioElement.ontimeupdate = () => {
+      if (!isSyncing) return;
+      
+      const timings = audioTimelines[poemId];
+      const currentTime = audioElement.currentTime;
+      
+      // Find which slide should be showing based on the current time
+      let targetStanza = 0;
+      for (let i = 0; i < timings.length; i++) {
+        if (currentTime >= timings[i]) {
+          targetStanza = i;
+        }
+      }
+      
+      // If the time matches a new slide, update the screen
+      if (currentStanza !== targetStanza) {
+        currentStanza = targetStanza;
+        updateProjectorSlide();
+      }
+    };
+  }
+});
+// --- Continuous Audio Playback ---
+audioElement.addEventListener('ended', () => {
+  const nextIndex = currentIndex + 1;
+  
+  if (nextIndex < poems.length) {
+    // Move to the next poem in the list
+    location.hash = encodeURIComponent(poems[nextIndex].id);
+    
+    // If the Projector Mode is open, advance the projector to the next poem
+    if (!$('projector-mode').hidden) {
+      currentStanza = 0;
+      setTimeout(() => {
+        updateProjectorSlide();
+      }, 100); // Very short delay to let the new poem load
+    }
+
+    // Automatically play the next audio
+    setTimeout(() => {
+      const newAudio = document.getElementById('poem-audio');
+      newAudio.play().catch(err => {
+        console.log("Auto-play blocked:", err);
+      });
+    }, 500); 
+  }
+});
 loadPoems();
