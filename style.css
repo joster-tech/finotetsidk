@@ -287,3 +287,22 @@ body.reading-mode #audio-container {
 .projector-audio {
   margin-top: 10px;
 }
+/* Force audio player to show on mobile */
+@media (max-width: 700px) {
+  #audio-container {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    margin: 10px auto !important;
+    width: 95% !important;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 5px;
+  }
+  
+  #poem-audio {
+    width: 100% !important;
+    display: block !important;
+    height: 40px;
+  }
+}

@@ -61,30 +61,17 @@ function showPoem(id) {
     // Replace **አዝ** with just አዝ for the normal view
   $('poem-body').textContent = (poem.body ?? '').replace(/\*\*አዝ\*\*/g, 'አዝ');
 
-  // --- AUDIO LOGIC ---
+    // --- AUDIO LOGIC ---
   const audioPlayer = $('poem-audio');
   const audioContainer = $('audio-container');
-  const audioPath = `audio/${poem.id}.mp3`;
   
-  audioPlayer.src = audioPath;
-  audioContainer.hidden = false; 
-  
-  // Stop audio from playing if you switch poems
+  audioPlayer.src = `audio/${poem.id}.mp3`;
   audioPlayer.pause();
   audioPlayer.currentTime = 0;
-
-  // Check if the audio file actually exists. If not, hide the player!
-  fetch(audioPath, { method: 'HEAD' })
-    .then(response => {
-      if (response.ok) {
-        audioContainer.hidden = false; // File exists, show player
-      } else {
-        audioContainer.hidden = true;  // File not found, hide player
-      }
-    })
-    .catch(() => {
-      audioContainer.hidden = true;    // Offline or error, hide player
-    });
+  
+  // Force the player to show and remove any inline hidden styles
+  audioContainer.hidden = false;
+  audioContainer.style.display = 'block';
   // -----------------------
   const card = document.querySelector('.poem-card');
   if (poem.bg) {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'poems-app-v225'; // Bumped version to force an update
+const CACHE_NAME = 'poems-app-v228'; // Bumped version to force an update
 
 // List ALL files that need to work offline
 const ASSETS_TO_CACHE = [
@@ -67,13 +67,21 @@ const ASSETS_TO_CACHE = [
   
 ];
 
-// 1. Install Event: Cache all the files
+// 1. Install Event: Cache all the files (Safely)
 self.addEventListener('install', (event) => {
-  self.skipWaiting(); // Force the new service worker to take over immediately
+  self.skipWaiting(); 
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('Caching all app assets');
-      return cache.addAll(ASSETS_TO_CACHE);
+      console.log('Caching app assets...');
+      // This loop tries to cache each file individually. 
+      // If one is missing, it skips it instead of crashing the whole app!
+      return Promise.all(
+        ASSETS_TO_CACHE.map((url) => {
+          return cache.add(url).catch((err) => {
+            console.warn('Failed to cache:', url, err);
+          });
+        })
+      );
     })
   );
 });
