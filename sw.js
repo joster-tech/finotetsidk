@@ -1,23 +1,20 @@
-const CACHE_NAME = 'poems-app-v230';
+const CACHE_NAME = 'poems-app-v229';
 
-// We only cache the core files here. Images and Audio will be cached automatically as they load.
 const ASSETS_TO_CACHE = [
-  // Core Files
   './',
   './index.html',
   './style.css',
   './app.js',
   './manifest.json',
   './data/poems.json',
-  
-  // Images
   './images/logo.png',
   './images/bg1.jpg',
   './images/bg2.jpg',
   './images/bg3.jpg',
-  './images/bg4.jpg',
+  './images/bg4.jpg'
 ];
 
+// 1. Install Event: Download all core files safely
 self.addEventListener('install', (event) => {
   self.skipWaiting(); 
   event.waitUntil(
@@ -29,13 +26,12 @@ self.addEventListener('install', (event) => {
             console.warn('Skipping missing file:', url);
           });
         })
-      ).then(() => {
-        console.log('✅ All core assets cached successfully! Ready for offline.');
-      });
+      );
     })
   );
 });
 
+// 2. Activate Event: Delete old caches
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
@@ -51,25 +47,30 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// 3. Fetch Event: Serve from cache first, fallback to network
 self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((response) => {
-      // Return cached file if we have it
-      if (response) return response;
-      
-      // Otherwise fetch from network and save it to cache for next time
+      // If we have it in cache, return it
+      if (response) {
+        return response;
+      }
+      // Otherwise, go to the network
       return fetch(event.request).then((networkResponse) => {
+        // Don't cache if it's not a valid response
         if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
           return networkResponse;
         }
+        // Save the new file (like an audio file you clicked) to cache for next time
         const responseToCache = networkResponse.clone();
         caches.open(CACHE_NAME).then((cache) => {
           cache.put(event.request, responseToCache);
         });
         return networkResponse;
-      }).catch(() => {
-        // If offline and file is missing, just fail silently
       });
+    }).catch(() => {
+      // If offline and not in cache, fail silently instead of freezing the app
+      console.log('Offline: File not found', event.request.url);
     })
   );
 });
