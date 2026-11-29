@@ -161,56 +161,55 @@ function closeProjector() {
 
 function getStanzas(poem) {
   const fullText = poem.body || '';
-  
-  // 1. Split the poem into blocks based on "አዝ" OR "****"
-  // The regex captures both markers so we know where the chorus starts.
+  // Split by the chorus marker (አዝ or ****)
   const blocks = fullText.split(/(\*\*አዝ\*\*|አዝ|\*\*\*\*)/);
   
   let chunks = [];
   let currentVerse = "";
 
+  // Helper function to split a text block into 4-line chunks if needed
+  function splitText(text) {
+    const lines = text.trim().split('\n').filter(l => l.trim() !== '');
+    if (lines.length <= 6) {
+      // If 6 lines or less, keep it all on ONE page
+      return [lines.join('\n')];
+    } else {
+      // If 7 or 8 lines, split into two pages of 4 lines
+      const pages = [];
+      for (let j = 0; j < lines.length; j += 4) {
+        pages.push(lines.slice(j, j + 4).join('\n'));
+      }
+      return pages;
+    }
+  }
+
   for (let i = 0; i < blocks.length; i++) {
     const block = blocks[i];
     
-    // If we hit a chorus marker (either አዝ or ****)
     if (block === 'አዝ' || block === '**አዝ**' || block === '****') {
-      
-      // 1. Push the verse we just collected (split into 4-line chunks)
+      // 1. Process the verse BEFORE the chorus
       if (currentVerse.trim()) {
-        const verseLines = currentVerse.trim().split('\n').filter(l => l.trim() !== '');
-        for (let j = 0; j < verseLines.length; j += 4) {
-          chunks.push(verseLines.slice(j, j + 4).join('\n'));
-        }
-        currentVerse = ""; // Reset for the next verse
+        chunks.push(...splitText(currentVerse));
+        currentVerse = ""; 
       }
       
-      // 2. Now handle the Chorus (the text AFTER the marker)
+      // 2. Process the Chorus (the text AFTER the marker)
       let chorusText = blocks[i + 1] ? blocks[i + 1] : "";
-      i++; // Skip the next block since we handle it here
+      i++; 
       
-      const chorusLines = chorusText.trim().split('\n').filter(l => l.trim() !== '');
-      
-      if (chorusLines.length > 0) {
-        // We split the chorus into chunks of 4 lines so it fits the screen perfectly
-        for (let k = 0; k < chorusLines.length; k += 4) {
-          chunks.push(chorusLines.slice(k, k + 4).join('\n'));
-        }
+      if (chorusText.trim()) {
+         chunks.push(...splitText(chorusText));
       }
     } else {
-      // This is just verse text. Accumulate it.
       currentVerse += block;
     }
   }
 
-  // 3. Push any remaining verse text (if the poem ends without a chorus)
+  // Push any remaining verse at the end
   if (currentVerse.trim()) {
-    const verseLines = currentVerse.trim().split('\n').filter(l => l.trim() !== '');
-    for (let j = 0; j < verseLines.length; j += 4) {
-      chunks.push(verseLines.slice(j, j + 4).join('\n'));
-    }
+    chunks.push(...splitText(currentVerse));
   }
 
-  // Clean up any empty chunks
   return chunks.filter(c => c.trim() !== '');
 }
 
