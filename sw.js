@@ -1,14 +1,74 @@
-const CACHE_NAME = 'poems-app-v227';
+const CACHE_NAME = 'poems-app-v229';
 
 // We only cache the core files here. Images and Audio will be cached automatically as they load.
 const ASSETS_TO_CACHE = [
+  // Core Files
   './',
   './index.html',
   './style.css',
   './app.js',
   './manifest.json',
   './data/poems.json',
-  './images/logo.png'
+  
+  // Images
+  './images/logo.png',
+  './images/bg1.jpg',
+  './images/bg2.jpg',
+  './images/bg3.jpg',
+  './images/bg4.jpg',
+  
+  // Audio Files (1 to 51)
+  './audio/poem-1.mp3',
+  './audio/poem-2.mp3',
+  './audio/poem-3.mp3',
+  './audio/poem-4.mp3',
+  './audio/poem-5.mp3',
+  './audio/poem-6.mp3',
+  './audio/poem-7.mp3',
+  './audio/poem-8.mp3',
+  './audio/poem-9.mp3',
+  './audio/poem-10.mp3',
+  './audio/poem-11.mp3',
+  './audio/poem-12.mp3',
+  './audio/poem-13.mp3',
+  './audio/poem-14.mp3',
+  './audio/poem-15.mp3',
+  './audio/poem-16.mp3',
+  './audio/poem-17.mp3',
+  './audio/poem-18.mp3',
+  './audio/poem-19.mp3',
+  './audio/poem-20.mp3',
+  './audio/poem-21.mp3',
+  './audio/poem-22.mp3',
+  './audio/poem-23.mp3',
+  './audio/poem-24.mp3',
+  './audio/poem-25.mp3',
+  './audio/poem-26.mp3',
+  './audio/poem-27.mp3',
+  './audio/poem-28.mp3',
+  './audio/poem-29.mp3',
+  './audio/poem-30.mp3',
+  './audio/poem-31.mp3',
+  './audio/poem-32.mp3',
+  './audio/poem-33.mp3',
+  './audio/poem-34.mp3',
+  './audio/poem-35.mp3',
+  './audio/poem-36.mp3',
+  './audio/poem-37.mp3',
+  './audio/poem-38.mp3',
+  './audio/poem-39.mp3',
+  './audio/poem-40.mp3',
+  './audio/poem-41.mp3',
+  './audio/poem-42.mp3',
+  './audio/poem-43.mp3',
+  './audio/poem-44.mp3',
+  './audio/poem-45.mp3',
+  './audio/poem-46.mp3',
+  './audio/poem-47.mp3',
+  './audio/poem-48.mp3',
+  './audio/poem-49.mp3',
+  './audio/poem-50.mp3',
+  './audio/poem-51.mp3'
 ];
 
 self.addEventListener('install', (event) => {
@@ -22,7 +82,9 @@ self.addEventListener('install', (event) => {
             console.warn('Skipping missing file:', url);
           });
         })
-      );
+      ).then(() => {
+        console.log('✅ All core assets cached successfully! Ready for offline.');
+      });
     })
   );
 });
