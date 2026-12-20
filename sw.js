@@ -1,4 +1,4 @@
-const CACHE_NAME = 'poems-app-v243';
+const CACHE_NAME = 'poems-app-v244';
 
 const ASSETS_TO_CACHE = [
   './',
